@@ -1,0 +1,12 @@
+{
+  "provider": "deepseek",
+  "base_url": "https://api.deepseek.com/v1",
+  "api_key": "",
+  "model": "deepseek-chat",
+  "temperature": 0.85,
+  "max_tokens": 400,
+  "voice": "zh-CN-XiaoyiNeural",
+  "rate": "+8%",
+  "pitch": "+14Hz",
+  "user_name": ""
+}

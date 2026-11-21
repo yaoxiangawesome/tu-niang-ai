@@ -1,0 +1,9 @@
+data/
+__pycache__/
+*.pyc
+*.log
+*.pid
+doll_state.json
+server.pid
+.env
+config.json

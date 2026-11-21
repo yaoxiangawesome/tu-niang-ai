@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>兔娘 · 陪你说说话</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="bg-deco"><span class="ear e1"></span><span class="ear e2"></span></div>
+
+<main class="phone">
+  <header class="topbar">
+    <div class="avatar-wrap">
+      <img src="/static/avatar.png" alt="兔娘" class="avatar">
+      <span class="badge">AI</span>
+    </div>
+    <div class="ident">
+      <h1>兔娘 <span class="verified">✓</span></h1>
+      <p class="sub"><span class="dot"></span><span id="statusText">在呢</span></p>
+    </div>
+    <div class="top-actions">
+      <button id="voiceToggle" class="icon-btn on" title="语音开关">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+      </button>
+      <button id="resetBtn" class="icon-btn" title="重新开始">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12a8 8 0 1 0 3-6.3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 4v4h4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </button>
+      <button id="cfgBtn" class="icon-btn" title="设置">
+        <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6L5.6 18.4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="modes" id="modes">
+    <button class="chip active" data-mode="chat">日常</button>
+    <button class="chip" data-mode="comfort">开导</button>
+    <button class="chip" data-mode="math">小课堂</button>
+    <button class="chip" data-mode="night">深夜</button>
+  </div>
+
+  <section class="chat" id="chat"></section>
+
+  <div class="composer">
+    <button id="micBtn" class="round-btn ghost" title="语音输入">
+      <svg viewBox="0 0 24 24" width="19" height="19"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+    </button>
+    <textarea id="input" rows="1" placeholder="跟兔娘说点啥子嘛…"></textarea>
+    <button id="sendBtn" class="round-btn send">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11.5 20 4l-6 16-3.2-6.4L3 11.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <p class="foot">粉丝向 AI 形象 · 非本人 · 她真人叫熊莉，在忙线下<br><span id="engineTag">本地演示引擎</span></p>
+</main>
+
+<audio id="player"></audio>
+
+<div class="modal-mask" id="settingsModal" hidden>
+  <div class="modal">
+    <h2>接上大模型</h2>
+    <p class="hint">填你自己的 API Key，兔娘才会真的“会聊天”。不填就是演示引擎。</p>
+    <label>服务商</label>
+    <select id="cfgProvider">
+      <option value="deepseek">DeepSeek</option>
+      <option value="ark">火山方舟 / 豆包</option>
+      <option value="openai">OpenAI 兼容</option>
+      <option value="custom">自定义（自己填 Base URL）</option>
+    </select>
+    <label>Base URL</label>
+    <input id="cfgBaseUrl" placeholder="https://api.deepseek.com/v1">
+    <label>API Key</label>
+    <input id="cfgKey" type="password" placeholder="sk-…（只存在本机 config.json）">
+    <label>模型名</label>
+    <input id="cfgModel" placeholder="deepseek-chat">
+    <label>声音</label>
+    <select id="cfgVoice">
+      <option value="zh-CN-XiaoyiNeural">小艺 · 少女感 / 亮（推荐）</option>
+      <option value="zh-CN-XiaoxiaoNeural">晓晓 · 温柔 / 暖</option>
+      <option value="zh-CN-liaoning-XiaobeiNeural">小北 · 东北话 / 逗</option>
+    </select>
+    <div class="range-row"><label>语速 <b id="rateVal">+8%</b></label><input id="cfgRate" type="range" min="-20" max="30" step="2"></div>
+    <div class="range-row"><label>音调 <b id="pitchVal">+14Hz</b></label><input id="cfgPitch" type="range" min="-10" max="30" step="2"></div>
+    <div class="modal-btns">
+      <button class="ghost-btn" id="cfgCancel">算了</button>
+      <button class="primary-btn" id="cfgSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
